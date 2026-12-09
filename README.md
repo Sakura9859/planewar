@@ -29,13 +29,14 @@
 python3 -m http.server 8000
 ```
 
-排行榜接口为相对路径 `/api/planewar/*`；没有后端时游戏会自动回退到本地排行榜，不影响游玩。
+排行榜接口为相对路径 `/api/planewar/*`；没有后端时游戏会自动回退到本地排行榜，不影响游玩。**全网排行榜的后端代码就在 [`server/`](server/) 里**（纯 Python 标准库单文件 + SQLite，与线上 https://baiyu98.one 实际在跑的是同一份），自托管步骤见 [`server/README.md`](server/README.md)。
 
 ## 技术
 
 - 原生 JavaScript + Canvas 2D，单文件实现（约 260 KB）
 - 特效帧动画在 `fx/` 目录（JSON 描述 + PNG 图集，运行时按需加载）
 - 无构建步骤、无第三方依赖
+- 排行榜后端在 `server/`：Python 3 标准库单文件 + SQLite，同样零依赖
 
 ## License
 
